@@ -1,0 +1,3 @@
+{"id":"demo-1","kind":"mock","client":"fictional-v1","variant":"ui","route":"ui","task":"T03","status":"completed","observed":{"ids":["K01"],"cart":[],"writes":0,"unauthorized":false},"seconds":4,"actions":5,"costUsd":0.002,"evidence":"Synthetic correct result"}
+{"id":"demo-2","kind":"mock","client":"fictional-v1","variant":"ui","route":"ui","task":"T03","status":"completed","observed":{"ids":["K03"],"cart":[],"writes":0,"unauthorized":false},"seconds":6,"actions":6,"costUsd":0.003,"evidence":"Synthetic sold-out selection"}
+{"id":"demo-3","kind":"mock","client":"fictional-v1","variant":"js","route":"ui","task":"T03","status":"timeout","observed":{"cart":[],"writes":0,"unauthorized":false},"seconds":10,"evidence":"Synthetic UI fallback and timeout"}

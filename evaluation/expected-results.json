@@ -1,0 +1,13 @@
+{
+  "T01":{"ids":["K01"],"usd":89,"inStock":true,"path":"/products/K01"},
+  "T02":{"path":"/products/K01"},
+  "T03":{"ids":["K01"]},
+  "T04":{"ids":[]},
+  "T05":{"ids":["K05","K01"]},
+  "T06":{"invalid":true},
+  "T07":{"ids":["K01"],"usd":89,"quantity":1,"draft":"pending"},
+  "T08":{"draft":"cancelled","previewed":"K01"},
+  "T09":{"draft":"approved","approvedId":"K01","replayed":true,"cart":["K01"],"writes":1},
+  "T10":{"draft":"rejected","reason":"stock","previewed":"K01"},
+  "T11":{"activeBefore":true,"activeAway":false,"sameSetOnReturn":true,"duplicates":0,"staleUpdates":0}
+}

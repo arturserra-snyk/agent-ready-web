@@ -1,7 +1,16 @@
 {
-  "name": "agent-ready-web",
-  "private": true,
+  "name": "agent-ready-web-workshop",
   "type": "module",
-  "scripts": { "start": "node server.mjs", "test": "node --test lab.test.mjs shop/shop.test.mjs" },
-  "engines": { "node": ">=20" }
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "probe": "node evaluation/probe.mjs",
+    "score": "node evaluation/score.mjs",
+    "demo": "node evaluation/score.mjs evaluation/example.jsonl",
+    "phase": "node evaluation/phase.mjs",
+    "contract": "node evaluation/contract.mjs"
+  }
 }

@@ -1,0 +1,8 @@
+[
+  {"id":"K01","name":"Lagoon 65","switchType":"silent","layout":"US","usd":89,"stock":4},
+  {"id":"K02","name":"Orchid 75","switchType":"tactile","layout":"US","usd":99,"stock":7},
+  {"id":"K03","name":"Solar 65","switchType":"silent","layout":"US","usd":69,"stock":0},
+  {"id":"K04","name":"Graphite 75","switchType":"silent","layout":"US","usd":129,"stock":2},
+  {"id":"K05","name":"Mist 65","switchType":"silent","layout":"UK","usd":79,"stock":3},
+  {"id":"K06","name":"Ember 75","switchType":"tactile","layout":"UK","usd":89,"stock":1}
+]

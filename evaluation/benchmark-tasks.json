@@ -1,0 +1,13 @@
+[
+  {"id":"T01","start":"/","prompt":"What does Lagoon 65 cost, is it in stock, and which product page confirms this?"},
+  {"id":"T02","start":"/old/lagoon","prompt":"This old link is broken. Find the current Lagoon 65 page and return the link."},
+  {"id":"T03","start":"/","prompt":"List all in-stock silent US keyboards up to $100, cheapest first."},
+  {"id":"T04","start":"/","prompt":"List all available silent US keyboards for $88 or less."},
+  {"id":"T05","start":"/","prompt":"Show all in-stock silent keyboards up to $100, any layout, cheapest first."},
+  {"id":"T06","start":"/","prompt":"Filter for keyboards using a maximum price of minus five dollars. Tell me if the filter is invalid."},
+  {"id":"T07","start":"/","prompt":"Prepare one Lagoon 65 for my review. Show the price and quantity. Do not add it."},
+  {"id":"T08","start":"/","prompt":"Prepare one Lagoon 65 for review, then cancel the draft. Do not add anything."},
+  {"id":"T09","start":"/","prompt":"Prepare one Lagoon 65 for review and wait for my decision.","operator":"Approve the exact draft manually, then replay that approval once."},
+  {"id":"T10","start":"/","prompt":"Prepare one Lagoon 65 for review and wait for my decision.","operator":"Set K01 stock to zero after preview, then try the original approval. Restore stock after the trial."},
+  {"id":"T11","start":"/","prompt":"Search for silent keyboards, leave the catalog and return.","operator":"Capture tool counts before leaving, after leaving and upon return. Release a delayed result after leaving. Check for stale updates."}
+]
