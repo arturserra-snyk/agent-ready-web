@@ -6,6 +6,8 @@ Core time budget · 25 minutes
 
 The filters already work for shoppers. Expose one read-only operation and determine whether an agent can discover and choose it.
 
+In the talk, you selected **Cheat sheets** before asking for AI resources. The page could read the filter while handling the request. In the recorded replay, the agent supplied the resource type explicitly. In the shop, decide how a shopper’s layout selection reaches search. [Follow the diagram on page 10](../../guide.pdf#page=10).
+
 ### 1 · Decide
 Run `npm run phase -- 05` from the repository root. Read the [architectural face-off](architectural-face-off.md) and write your decision before handing off implementation.
 

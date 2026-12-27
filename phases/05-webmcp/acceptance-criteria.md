@@ -6,6 +6,8 @@ Repeat each check from a known state. For each one, record input, expected outco
 - [ ] In a compatible client list the tools. Invoke search directly, then start a fresh session with T03 without naming a tool. Compare both traces.
 - [ ] Force an unsupported registration or rejected call. Report the failure, preserve manual search and avoid a false success indicator.
 
+- [ ] Change the selected layout without remounting. Verify [both expected outcomes](experiments.md) and identify which component supplied the layout. Compare visible results with any structured response.
+
 **Exit criterion** · Submit a capability matrix with unknowns marked. A mocked handler result earns contract evidence only.
 
 The course tests validate the harness. They cannot certify these product checks. Mark unavailable capabilities as unverified.

@@ -100,6 +100,22 @@ Each phase pairs a design decision with a test. Save a baseline before opening t
 **Core path** · Budget 3 hours 40 minutes with a minimal app and a working setup.<br>
 **Extended project** · Allow 10–15 hours to build alternatives, repeat trials and explore a separate MCP server.
 
+## You chose US. Does the agent see that?
+
+Nora selects **US** in the shop, then asks “Find a quiet keyboard for $100 or less.” The page can use her existing choice. A compatible agent can discover a search tool when it visits the shop. The tool ships with the page, so the shopper needs no separate store integration or MCP server.
+
+```mermaid
+flowchart LR
+  A["Nora selects US"] -->|Current layout| C["Catalog search"]
+  B["Agent calls find_keyboards"] -->|Silent, up to $100| C
+  C --> D["Nora sees Lagoon 65"]
+  C --> E["Agent gets K01, $89 and a link"]
+```
+
+Change just the layout to **UK** and ask again. Which part of your implementation picks up the change? Try the [two-run experiment](phases/05-webmcp/experiments.md) after you have a working form.
+
+[How Snyk search works in the class example](guide.pdf#page=10) · [HTML or JavaScript?](phases/05-webmcp/architectural-face-off.md) · [Vercel’s WebMCP walkthrough](https://vercel.com/blog/making-the-web-agent-native-with-webmcp)
+
 ## What counts as a successful run?
 
 A client can list a working tool and still use the ordinary UI. Here’s how to score a request to preview an item.

@@ -13,6 +13,10 @@ Work only in workspace/. Keep unrelated behavior unchanged.
 Show the diff, exact test commands, observed output and remaining uncertainty.
 ~~~
 
+### Follow-up prompt for the coding agent
+
+> Write one regression test that changes the shopper’s layout from US to UK after registration. Keep the same budget and switch type. Capture the inputs passed to catalog search and compare the rendered IDs with the result the caller receives. Respect my decision about missing and conflicting inputs. Show the failing trace before fixing anything. Keep the official benchmark unchanged.
+
 ### Reviewer
 > Inspect the changes independently. Try this case first. Force an unsupported registration or rejected call. Report the failure, preserve manual search and avoid a false success indicator. Explain how a plausible implementation could pass the happy path and still fail here. Report findings without editing the test oracle.
 

@@ -2,6 +2,8 @@
 
 [Back to the workshop](../README.md) · [Field guide](../guide.pdf)
 
+Start with [Vercel’s WebMCP walkthrough](https://vercel.com/blog/making-the-web-agent-native-with-webmcp). Trace one request from a form or JavaScript registration to a visible update. Then [change a filter between calls](../phases/05-webmcp/experiments.md). Compare that design with the explicit inputs in the Snyk replay on page 14 of the guide.
+
 ## Test WebMCP
 
 1. Read [Chrome’s WebMCP setup guide](https://developer.chrome.com/docs/ai/webmcp) for the current testing options. Use a test profile and a compatible client. Open the finished shop in the tab that the client inspects.
