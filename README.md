@@ -6,6 +6,12 @@ Build the answer into a tiny shop. Start with an ordinary form, expose a search 
 
 [Start the workshop](docs/workshop.md) · [Read the 20-page field guide](guide.pdf) · [Explore WebMCP and WebML](docs/community.md)
 
+### Follow the Snyk search example
+
+Open the resource library below. Search for **AI** in UI only, HTML tool and JavaScript tool modes. Look for three matching links. Compare the visible list with the returned URLs and check the path label. A local preview alone proves nothing about agent selection.
+
+The deck calls the tool `search_snyk_resources`. This lab uses a fixed collection of cheat sheets, `find_guides_form` for HTML and `search_resources` for JavaScript. For a live filter, try the [shop experiment on main](https://github.com/arturserra-snyk/agent-ready-web/blob/main/phases/05-webmcp/experiments.md). See [Vercel’s WebMCP walkthrough](https://vercel.com/blog/making-the-web-agent-native-with-webmcp) for the browser API and examples.
+
 ## Run locally
 
 Use Node.js 20 or newer. From the extracted repository folder, run these two commands. No dependencies, accounts or API keys are required.
