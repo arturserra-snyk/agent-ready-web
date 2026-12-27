@@ -2,7 +2,7 @@
 
 Can an agent find the right Snyk cheat sheet? Compare an ordinary search form, an annotated form and a JavaScript page tool. Each calls the same search function over three saved titles. This teaching example runs locally and makes no live search requests.
 
-[Read the ten-page student workbook and fill in the design worksheet on page 10](guide.pdf)
+[Read the 20-page field guide and complete the design worksheet on page 19](guide.pdf)
 
 ## Run
 
