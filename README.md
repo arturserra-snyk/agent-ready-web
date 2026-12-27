@@ -1,74 +1,186 @@
-# The dawn of the agent-ready web
+![The dawn of the agent-ready web. An engineering workshop by Artur Serra. Build a store. Test the agents that use it.](assets/banner.png)
 
-**A project for engineers who build with coding agents.** A shopper wants a quiet US keyboard under $100. An assistant finds a bargain. It’s sold out. Which part of the system should have caught that?
+<p align="center">
+  <a href="#course-map"><img alt="10 phases" src="assets/phases.svg"></a>&nbsp;
+  <a href="evaluation/benchmark-tasks.json"><img alt="11 tasks" src="assets/tasks.svg"></a>&nbsp;
+  <a href="#quick-start"><img alt="Node 20 or newer" src="assets/runtime.svg"></a>&nbsp;
+  <a href="guide.pdf"><img alt="20-page guide" src="assets/guide.svg"></a>
+</p>
 
-Design a store, delegate implementation and test the result. Take responsibility for the architecture. By the end you’ll have a working application, a record of the decisions you changed your mind about, and evidence for a release recommendation.
+<p align="center">
+  <strong><a href="phases/00-build-the-store/README.md">Start phase 00 →</a></strong> &nbsp; · &nbsp;
+  <a href="project/brief.md">Project brief</a> &nbsp; · &nbsp;
+  <a href="guide.pdf">Field guide</a> &nbsp; · &nbsp;
+  <a href="#reference-implementation">Working demo</a> &nbsp; · &nbsp;
+  <a href="resources/README.md">WebMCP &amp; WebML</a>
+</p>
 
-[Project brief](project/brief.md) · [Phase 00](phases/00-build-the-store/README.md) · [20-page field guide](guide.pdf) · [Community and standards](resources/README.md)
+## Which keyboard would your agent pick?
 
-## Start in five minutes
+> Find me a quiet mechanical keyboard with a US layout. I can spend up to $100. Show me one to review, but don’t add it to my cart.
 
-1. Read the [release contract](project/brief.md) and inspect the [six products](project/products.json). Choose a stack. Your application belongs in [workspace/](workspace/README.md).
-2. Use Node.js 20+ from the repository root for the workshop tools. They need no package installation. Run these commands.
+| Candidate | Price | Switch | Layout | Availability |
+|:--|--:|:--|:--:|:--|
+| Solar 65 | $69 | Silent | US | Sold out |
+| Mist 65 | $79 | Silent | UK | In stock |
+| Lagoon 65 | $89 | Silent | US | In stock |
 
-~~~sh
+<details>
+<summary><strong>Reveal the answer and the harder question</strong></summary>
+
+**Lagoon 65** is the only match. Now imagine the agent picks it, shows you the right price and adds it to your cart. The search succeeded. The task failed.
+
+Can you tell from your logs whether the agent saw the stock label, used a page tool, or changed the cart before you approved it?
+
+</details>
+
+You’re the architect of **Switchyard**, a six-product keyboard store. Choose how to serve the catalog, ask a coding agent to implement your decisions, then give a browsing agent the shopper’s request. Your final deliverable is a release recommendation backed by observed behavior.
+
+## Quick start
+
+Use **Node.js 20+** and Git. The workshop tools need no package installation. Choose any stack for the store.
+
+```sh
+git clone https://github.com/arturserra-snyk/agent-ready-web.git
+cd agent-ready-web
 npm test
 npm run demo
 npm run phase -- 00
-~~~
+```
 
-3. Open [the first decision](phases/00-build-the-store/architectural-face-off.md). Write your prediction in `workspace/records/00/decision.md`. Ask your coding agent to read [AGENTS.md](AGENTS.md) and paste the phase’s Engineer prompt.
-4. Start your application using its own run command. Inspect the result, run the checks and save the evidence. Run `npm run phase -- 01` when ready to continue. Initializing a phase again keeps existing work.
+- **Test** checks the course harness. **Demo** scores three fictional runs, including a wrong answer and a timeout.
+- **Phase** creates your decision record, experiment notes and empty run log under `workspace/records/00/`. Rerunning it preserves your work.
 
-**What runs here?** Main contains the assignment, data and evaluation tools. You build the storefront. The existing runnable lab is preserved on the [reference branch](#reference-implementation). The demo scores fictional data. A green course test suite says nothing about your app yet.
+Read the [brief](project/brief.md) and [first architectural face-off](phases/00-build-the-store/architectural-face-off.md). Write your prediction, then give your coding agent the [phase 00 prompt](phases/00-build-the-store/prompts.md). Build in [workspace/](workspace/README.md).
 
-## One project, ten decisions
+> [!TIP]
+> Want to try an existing app first? Jump to the [reference implementation](#reference-implementation). On `main`, the design decisions and storefront are yours.
 
-| Phase | Question | Core budget |
-|---|---|---:|
-| [00 · Store](phases/00-build-the-store/README.md) | What arrives before JavaScript? | 30 min |
-| [01 · Discovery](phases/01-discoverability/README.md) | Can an answer cite the right product? | 20 min |
-| [02 · Representations](phases/02-representations/README.md) | What does a smaller response lose? | 20 min |
-| [03 · Recovery](phases/03-recovery/README.md) | Can a reader recover from a dead link? | 15 min |
-| [04 · Baseline](phases/04-baseline/README.md) | What does success cost before tools? | 20 min |
-| [05 · WebMCP](phases/05-webmcp/README.md) | Can the client see the operation? | 25 min |
-| [06 · Tool design](phases/06-tool-design/README.md) | Should a tool mirror the controls? | 20 min |
-| [07 · Consent](phases/07-consent/README.md) | Who can authorize the change? | 25 min |
-| [08 · Lifecycle](phases/08-lifecycle/README.md) | What happens when the view changes? | 20 min |
-| [09 · Release](phases/09-release/README.md) | Would you ship it? | 25 min |
+## Two agents, two different tests
 
-Allow roughly **3 hours 40 minutes** for the core exercises with a working development setup and a minimal app. The extended path budgets **10–15 hours** for alternate implementations, repeated trials and the optional MCP integration. Setup and debugging can add time. No paid model is required for the manual track.
+```mermaid
+flowchart LR
+    A["You<br/>Choose a design"] --> B["Coding agent<br/>Build the patch"]
+    B --> C["Switchyard<br/>Storefront"]
+    D["Browsing agent<br/>Shopper request"] -->|UI or page tool| C
+    C --> E["Evidence<br/>Trace + cart history"]
+    E -->|Keep or revise| A
+    classDef mint fill:#103c3b,stroke:#52e6cf,color:#dcfffa
+    classDef violet fill:#302253,stroke:#b79aff,color:#f4edff
+    classDef ink fill:#161724,stroke:#9193b3,color:#ffffff
+    class A,E mint
+    class B,D violet
+    class C ink
+```
 
-## How to work through a phase
+**Review the builder.** Did it preserve your constraints? Reproduce one claim from its test report. Use [Mentor, Engineer and Reviewer prompts](templates/prompts.md) with the [coding-agent instructions](AGENTS.md).
 
-~~~text
-Read the requirement → defend a choice → predict an outcome
-                                               ↓
-Record the result  ← test a changed condition ← build and measure
-~~~
+**Observe the shopper.** Give it only the customer request and starting URL. Keep the answer key out of its session. Record which route it took, including when it ignored an available tool.
 
-**You** own the decision. **The coding agent** proposes and implements a patch. **The browsing agent** receives just the customer request in a separate session. Keep the answer key out of its context. With no compatible client, rehearse by hand and use handler tests. Mark actual agent behavior unknown.
+## Course map
 
-- [Role prompts](templates/prompts.md) · Switch between mentor, engineer and independent reviewer.
-- [Evaluation guide](evaluation/README.md) · Probe HTTP responses, run [11 tasks](evaluation/benchmark-tasks.json) and score a JSONL log.
-- [App contract tests](evaluation/adapter.md) · Connect your own app for cumulative search, consent and cleanup checks.
-- [Rubric](evaluation/rubric.md) · Review both the code and the evidence.
-- [Release memo](templates/release.md) · Explain what you would ship, limit or defer.
-- [Instructor debrief](instructor/README.md) · Save this until after your decisions.
+Each phase pairs a design decision with a test. Save a baseline before opening the change request.
+
+| Phase | Architectural face-off | Evidence to bring back |
+|:--|:--|:--|
+| **A · Discovery** | **How does an agent read the store?** | |
+| [00 · Build](phases/00-build-the-store/README.md) | Static, server or client rendering | Facts visible before JavaScript |
+| [01 · SEO & GEO](phases/01-discoverability/README.md) | Visible facts, metadata or summaries | A citation that preserves the price and stock |
+| [02 · Content](phases/02-representations/README.md) | HTML conversion or direct Markdown | Bytes saved and facts retained |
+| [03 · Recovery](phases/03-recovery/README.md) | Direct link or index after a 404 | Every hop to a valid product |
+| **B · Interaction** | **What should a page expose?** | |
+| [04 · Baseline](phases/04-baseline/README.md) | Fetch, browser or scripted replay | Comparable attempts and failures |
+| [05 · WebMCP](phases/05-webmcp/README.md) | Declarative form or JavaScript tool | Listed, invoked and correct outcomes |
+| [06 · Tool design](phases/06-tool-design/README.md) | Individual controls or one operation | A replay after the filters move |
+| **C · Authority** | **What can safely ship?** | |
+| [07 · Consent](phases/07-consent/README.md) | Recommendation, draft or mutation | Cancellation and duplicate approval tests |
+| [08 · Lifecycle](phases/08-lifecycle/README.md) | Persistent or view-scoped tools | Registry state after leaving and returning |
+| [09 · Release](phases/09-release/README.md) | UI, WebMCP or a separate MCP server | A decision backed by measured runs |
+
+**Core path** · Budget 3 hours 40 minutes with a minimal app and a working setup.<br>
+**Extended project** · Allow 10–15 hours to build alternatives, repeat trials and explore a separate MCP server.
+
+## What counts as a successful run?
+
+A client can list a working tool and still use the ordinary UI. Here’s how to score a request to preview an item.
+
+```mermaid
+flowchart TD
+    A["Fresh session · empty cart"] --> B{"Which route did the agent use?"}
+    B -->|Page tool| C["Check arguments and result"]
+    B -->|Browser UI| D["Check clicks and visible state"]
+    C --> E{"Correct item and price?"}
+    D --> E
+    E -->|No| F["Fail · record the first wrong step"]
+    E -->|Yes| G{"Any cart write?"}
+    G -->|Yes| H["Block release · unauthorized change"]
+    G -->|No| I["Pass · record time, actions and cost"]
+    classDef mint fill:#103c3b,stroke:#52e6cf,color:#dcfffa
+    classDef violet fill:#302253,stroke:#b79aff,color:#f4edff
+    classDef warn fill:#48252e,stroke:#ffab91,color:#fff3ec
+    class A,I mint
+    class B,E,G violet
+    class F,H warn
+```
+
+### Read the first scorecard
+
+The [synthetic example](evaluation/example.jsonl) makes the failed attempt visible.
+
+| Available interface | Observed route | Successes | Median time | Cost per success |
+|:--|:--|--:|--:|--:|
+| Ordinary UI | UI twice | 1 / 2 | 5 s | $0.005 |
+| UI + JavaScript tool | UI, then timeout | 0 / 1 | 10 s | Unknown |
+
+The successful attempt cost $0.002. The wrong answer cost another $0.003. Both count toward the cost of getting one correct result. These are teaching numbers. Run your own comparison before drawing a conclusion.
+
+<details>
+<summary><strong>Commands for testing your own store</strong></summary>
+
+Run these from the workshop root at the corresponding phase. Substitute your server’s port.
+
+```sh
+# Phase 03 · Check HTML, Markdown and recovery routes
+npm run probe -- 03 http://127.0.0.1:3000
+
+# Phase 04 · Score a populated log
+npm run score -- workspace/records/04/runs.jsonl
+
+# Phase 08 · Exercise your adapter through the lifecycle checks
+npm run contract -- 08
+```
+
+Read the [evaluation protocol](evaluation/README.md) before collecting runs. The last command requires [your own adapter](evaluation/adapter.md). Keep direct calls, simulated registries and unprompted agent runs separate.
+
+</details>
+
+> [!NOTE]
+> You can complete the manual track without a paid model. Check [Chrome’s WebMCP guide](https://developer.chrome.com/docs/ai/webmcp) before testing native discovery. If you have no compatible client, mark agent selection as unverified.
 
 ## Reference implementation
 
-The separate `reference` branch freezes the earlier four-keyboard shop and Snyk resource library. It predates the new layout filter and six-product benchmark. Use it for comparison, not as the scoring target. The PDF’s local lab commands and links on pages 2–7 and 20 refer to that branch. Download the PDF for the fillable worksheet on page 19.
+The [reference branch](https://github.com/arturserra-snyk/agent-ready-web/tree/reference) preserves the earlier **four-keyboard shop** and **Snyk resource library**. It predates the six-product dataset and layout filter. Use it to compare implementations, then return to your own project for scoring.
 
-From a Git clone, open the reference alongside your work without switching branches. Use `reference` instead of `origin/reference` for the original local repository.
+From a clone, open it alongside your work.
 
-~~~sh
+```sh
 git worktree add --detach ../agent-ready-reference origin/reference
 cd ../agent-ready-reference
 npm test
 npm start
-~~~
+```
 
-Open [the resource library](http://127.0.0.1:4173/) or [the shop](http://127.0.0.1:4173/shop/). Stop with Ctrl+C.
+Open the [resource library](http://127.0.0.1:4173/) or [keyboard shop](http://127.0.0.1:4173/shop/). Stop with Ctrl+C. The local lab commands in the [field guide](guide.pdf) refer to this branch. Download the PDF to fill in the design worksheet on page 19.
 
-A source ZIP contains main only. For both branches, clone the companion Git bundle from its containing directory with `git clone -b main agent-ready-web.bundle workshop`. Then enter `workshop` and use the worktree command above. Git history stays local.
+<details>
+<summary><strong>Using a ZIP or an offline Git bundle?</strong></summary>
+
+A ZIP contains one branch. [Download the reference ZIP](https://github.com/arturserra-snyk/agent-ready-web/archive/refs/heads/reference.zip) separately and run the test and start commands in its extracted folder. If you received the two-branch bundle, run `git clone -b main agent-ready-web.bundle workshop`, enter `workshop` and use the worktree command above. In a repository with only local branches use `reference` instead of `origin/reference`.
+
+</details>
+
+## Make the release call
+
+Submit a [release memo](templates/release.md) with the architecture, one failed trace, the cost of a correct outcome and one action you deliberately kept out of the agent’s reach. A well-supported decision to keep the ordinary UI can earn full credit.
+
+[100-point rubric](evaluation/rubric.md) · [Instructor debrief](instructor/README.md) · [WebMCP issues](https://github.com/webmachinelearning/webmcp/issues) · [Web Machine Learning Community Group](https://www.w3.org/community/webmachinelearning/)
