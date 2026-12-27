@@ -2,6 +2,6 @@
   "name": "agent-ready-web",
   "private": true,
   "type": "module",
-  "scripts": { "start": "node server.mjs", "test": "node --test lab.test.mjs" },
+  "scripts": { "start": "node server.mjs", "test": "node --test lab.test.mjs shop/shop.test.mjs" },
   "engines": { "node": ">=20" }
 }

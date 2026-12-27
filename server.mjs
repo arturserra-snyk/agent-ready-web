@@ -4,6 +4,10 @@ import {resources} from './library.mjs'
 import {pathToFileURL} from 'node:url'
 
 const files = new Map([['/', 'index.html'], ['/library.mjs','library.mjs'], ['/app.mjs','app.mjs'], ['/guide.pdf','guide.pdf']])
+for (const name of ['index.html','store.css','view.mjs','catalog.mjs','starter.mjs','solution.mjs']) {
+  files.set('/shop/'+name, 'shop/'+name)
+}
+files.set('/shop/', 'shop/index.html')
 export const server = createServer(async (req,res) => {
   const path = req.url.split('?')[0]
   function send(status, mime, body, extra={}) {
@@ -20,7 +24,7 @@ export const server = createServer(async (req,res) => {
   if (!files.has(path)) return reply(404, '# Page missing\n\n[Guide index](/llms.txt)', '<h1>Page missing</h1><a href="/llms.txt">Guide index</a>')
   try {
     const data = await readFile(new URL(files.get(path), import.meta.url))
-    send(200,path==='/'?'text/html':path==='/guide.pdf'?'application/pdf':'text/javascript',data)
+    send(200,path.endsWith('.css')?'text/css':files.get(path).endsWith('.html')?'text/html':path==='/guide.pdf'?'application/pdf':'text/javascript',data)
   } catch { send(404,'text/plain','File unavailable') }
 })
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
